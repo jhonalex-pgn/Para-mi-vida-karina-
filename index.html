@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Karina</title>
+    <style>
+        body {
+            background-color: #fce4ec;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Efecto de pétalos */
+        .petalo {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            user-select: none;
+            z-index: 1000;
+            pointer-events: none;
+            animation: caer linear forwards;
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 { color: #d81b60; font-size: 26px; margin-bottom: 10px; }
+        p { color: #4a4a4a; line-height: 1.6; font-size: 17px; }
+
+        .buttons { margin-top: 25px; display: flex; justify-content: center; gap: 15px; }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #btn-si { background-color: #ff4d6d; color: white; box-shadow: 0 4px 10px rgba(255,77,109,0.3); }
+        #btn-no { background-color: #eeeeee; color: #555; position: relative; }
+
+        .hidden { display: none; }
+
+        .carta-final {
+            text-align: left;
+            max-height: 450px;
+            overflow-y: auto;
+            padding-right: 15px;
+            font-style: italic;
+        }
+
+        .highlight { color: #d81b60; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div id="reproductor" class="hidden">
+        <iframe width="1" height="1" src="https://www.youtube.com/embed/n9-T90_hIms?autoplay=1" title="Querer Querernos" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+    </div>
+
+    <div id="pantalla-pregunta" class="card">
+        <div id="emoji-pregunta" style="font-size: 60px; margin-bottom: 15px;">🌹</div>
+        <h1 id="titulo-pregunta">Karina, ¿eres feliz conmigo?</h1>
+        <div class="buttons">
+            <button id="btn-si" onclick="iniciarRegalo()">¡Sí, mucho! ❤️</button>
+            <button id="btn-no" onclick="accionNo()">No</button>
+        </div>
+    </div>
+
+    <div id="pantalla-carta" class="card hidden">
+        <h1 style="font-family: 'Georgia', serif;">Para mi Karina...</h1>
+        <div class="carta-final">
+            <p>Escribo esto porque hay cosas que las palabras a veces no alcanzan a decir. Me pierdo en tus <span class="highlight">ojos</span>, son mi lugar favorito en el mundo, y tu <span class="highlight">sonrisa</span> es lo que me alegra hasta el peor de los días.</p>
+            
+            <p>Amo cada rasgo de tu <span class="highlight">cara</span> y ese color de <span class="highlight">pelo</span> que te hace ver tan hermosa sin importar si esta desordenado. me gusta ese estilo tan unico que tienes. todo de ti me gusta. tu risa, tu sonrisa. tus orejitas jsjsj. tu manos. Tu nombre, <span class="highlight">Karina</span>, suena como la melodía más dulce que tuve que esperar 14 años para oirla y porfin despues tanto tiempo te encontre y ya llevamos 2 añitos y se que seran muchos mas. si tu estas deacuerdo mi amor .</p>
+            
+            <p>pero otra cosa que me vuelve loco es tu forma de ser. Me encanta ese contraste único: ver cómo puedes ser una mujer <span class="highlight">fría</span> y fuerte, y luego, de un momento a otro, actuar con esa ternura de una <span class="highlight">niña</span> consentida. </p>
+            
+            <p>Amo tus <span class="highlight">dos modos de actuar</span>. te amo muchisimo mi niña jamas cambiaria nada de ti eres la mejor y hasta por eso de ves en cuando no siento que soy suficiente para ti pero por eso siempre quiero ir mejorando para serlo. eres mi motivo para seguir aprendiendo y mejorando en cada paso. y lo digo porw yo si quiero estar junto a ti durante toda mi vida y las que me queden. te amo.</p>
+            
+            <p align="right"><strong>— Por siempre tuyo.</strong></p>
+        </div>
+    </div>
+    <script>
+        let clicsEnNo = 0;
+
+        function accionNo() {
+            clicsEnNo++;
+            const titulo = document.getElementById('titulo-pregunta');
+            const emoji = document.getElementById('emoji-pregunta');
+            const btnNo = document.getElementById('btn-no');
+
+            if (clicsEnNo === 1) {
+                titulo.innerText = "¿Por qué? 😟";
+                emoji.innerText = "😢";
+                btnNo.innerText = "Piénsalo...";
+            } else {
+                emoji.innerText = "😭";
+                titulo.innerText = "¡Dime que sí! ✨";
+                btnNo.style.position = 'absolute';
+                btnNo.style.top = Math.random() * 80 + '%';
+                btnNo.style.left = Math.random() * 80 + '%';
+            }
+        }
+
+        function iniciarRegalo() {
+            document.getElementById('pantalla-pregunta').classList.add('hidden');
+            document.getElementById('pantalla-carta').classList.remove('hidden');
+            document.getElementById('reproductor').innerHTML = '<iframe width="1" height="1" src="https://www.youtube.com/embed/n9-T90_hIms?autoplay=1" frameborder="0" allow="autoplay"></iframe>';
+            
+            // Iniciar lluvia de pétalos
+            setInterval(crearPetalo, 300);
+        }
+
+        function crearPetalo() {
+            const petalo = document.createElement('div');
+            petalo.classList.add('petalo');
+            petalo.innerText = '🌸';
+            petalo.style.left = Math.random() * 100 + 'vw';
+            petalo.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(petalo);
+
+            setTimeout(() => { petalo.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
